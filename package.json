@@ -1,0 +1,37 @@
+{
+  "publisher": "nesk",
+  "name": "my-custom-extension",
+  "displayName": "My Custom Extension",
+  "version": "1.0.0",
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "contributes": {
+    "walkthroughs": [
+      {
+        "id": "sample",
+        "title": "Sample",
+        "description": "A sample walkthrough",
+        "steps": [
+          {
+            "id": "runcommand",
+            "title": "Run Command",
+            "description": "This step will run a command and check off once it has been run.\n[Run Command](command:getting-started-sample.runCommand)",
+            "media": { "image": "media/image.png", "altText": "Empty image" },
+            "completionEvents": ["onCommand:getting-started-sample.runCommand"]
+          },
+          {
+            "id": "changesetting",
+            "title": "Change Setting",
+            "description": "This step will change a setting and check off when the setting has changed\n[Change Setting](command:getting-started-sample.changeSetting)",
+            "media": { "markdown": "media/markdown.md" },
+            "completionEvents": ["onSettingChanged:getting-started-sample.sampleSetting"]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "package": "sh -c 'rm *.vsix ; npx --yes @vscode/vsce package --skip-license --allow-missing-repository --no-update-package-json 1.0.0'"
+  }
+}
